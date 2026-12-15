@@ -1,0 +1,31 @@
+# Ghostty config: yours, plus a few non-conflicting bits from Juan's.
+
+# --- Theme & appearance ---
+# TokyoNight Moon, same variant as Neovim (tokyonight-moon)
+theme = TokyoNight Moon
+background-opacity = 1.0
+window-save-state = always
+
+# --- Window (yours) ---
+# macos-titlebar-style = tabs
+macos-titlebar-proxy-icon = hidden
+window-decoration = true
+window-padding-x = 12
+window-padding-y = 10
+window-padding-balance = true
+
+# --- Font (yours; the font is installed by nix/homebrew.nix) ---
+font-family = JetBrainsMono Nerd Font Mono
+font-size = 15
+font-feature = calt, liga
+adjust-cell-height = 15%
+alpha-blending = native
+
+# --- From Juan's config ---
+confirm-close-surface = false
+cursor-style-blink = false
+mouse-hide-while-typing = true
+link-url = true
+resize-overlay = never
+# Left Option acts as Alt in the shell (Alt-C, Alt-B...); right Option still types special characters.
+macos-option-as-alt = left
