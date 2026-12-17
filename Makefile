@@ -24,9 +24,12 @@ check-all:
 	git add -A
 	@for h in $(HOSTS); do echo "==> $$h"; nix build --no-link .#darwinConfigurations.$$h.system || exit 1; done
 
-# First switch on a new Mac (before darwin-rebuild exists)
+# First switch on a new Mac (before darwin-rebuild exists).
+# Full path to nix: the /etc files moved below are what put it on PATH, so a retry from a new terminal wouldn't find it.
+NIX_BIN := /nix/var/nix/profiles/default/bin/nix
+
 bootstrap:
 	git add -A
 	@for f in /etc/zshrc /etc/bashrc /etc/zprofile; do \
 	  [ -e $$f ] && [ ! -L $$f ] && sudo mv $$f $$f.before-nix-darwin || true; done
-	sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin/master#darwin-rebuild -- switch --flake .#$(HOST)
+	sudo $(NIX_BIN) --extra-experimental-features 'nix-command flakes' run nix-darwin/master#darwin-rebuild -- switch --flake .#$(HOST)

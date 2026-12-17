@@ -58,7 +58,17 @@ After that:
 - Run `gh auth status`. If you're not logged in, run `gh auth login`.
 - Work Mac: open OrbStack once to finish installing Docker; `aws configure sso` with the details from the team.
 - Remove Homebrew copies of tools that Nix now provides (otherwise two versions sit on PATH):
-  `brew uninstall starship mise gh git`.
+  `brew uninstall starship mise gh git bat`. Keep `node`: the language servers from Homebrew depend on it.
+
+## Apps installed by hand
+
+Not managed by this repo, so install them yourself on a new Mac (personal):
+
+| App | Why it's not in the cask list |
+| --- | --- |
+| [darktable](https://www.darktable.org/install/) | Homebrew disabled the cask (it fails the macOS Gatekeeper check) |
+| [Tailscale](https://tailscale.com/download/mac) | The cask is a `.pkg`, so an existing install can't be adopted |
+| [Synology Drive Client](https://www.synology.com/support/download) | Same as Tailscale |
 
 ## Day to day
 
