@@ -49,7 +49,6 @@ in
       vim = "nvim";
       vi = "nvim";
       ls = "ls --color=auto -hv";
-      grep = "rg --color=auto";
       rg = "rg --color=auto";
       l = "ls -CF";
       la = "ls -A";
