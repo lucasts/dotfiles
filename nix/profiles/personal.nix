@@ -24,7 +24,6 @@
     # Dev
     "getsentry/tools/sentry"
     "libyaml" # needed to compile Ruby (mise)
-    "openjdk@17"
     "tmux"
 
     # Images & misc
@@ -42,10 +41,13 @@
     # Everyday apps
     "appcleaner"
     "calibre"
+    "cyberduck"
     "firefox"
     "maccy"
     "raycast"
     "spotify"
+    "the-unarchiver"
+    "vlc"
     # darktable: installed by hand. Its cask is disabled in Homebrew (fails the Gatekeeper check).
     # Tailscale and Synology Drive: installed by hand. Their casks are .pkg installers, so they
     # can't be adopted (brew would reinstall them with sudo). Both update themselves.
