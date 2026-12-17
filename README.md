@@ -14,6 +14,7 @@ smaller scope: two Macs (work and personal), no secrets, no Syncthing, no tmux o
 | `nix/home.nix` | zsh, starship, fzf, direnv, mise (Node 22, pnpm, Python), git (identity included), gh |
 | `config/nvim` | Neovim (lazy.nvim, LSP for TS/Python/Lua/Bash, telescope, neo-tree, git) |
 | `config/ghostty` | Terminal |
+| `config/zed` | Zed settings (personal Mac only) |
 
 `config/` is symlinked into `~/.config`, so you can edit those files without a rebuild.
 
@@ -69,6 +70,11 @@ Not managed by this repo, so install them yourself on a new Mac (personal):
 | [darktable](https://www.darktable.org/install/) | Homebrew disabled the cask (it fails the macOS Gatekeeper check) |
 | [Tailscale](https://tailscale.com/download/mac) | The cask is a `.pkg`, so an existing install can't be adopted |
 | [Synology Drive Client](https://www.synology.com/support/download) | Same as Tailscale |
+| [digiKam](https://www.digikam.org/download/) | Homebrew disabled the cask |
+| Itaú | No cask; download it from the bank's site |
+| [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) | Lives in `/opt/homebrew/share/google-cloud-sdk`; added to PATH in `~/.zshrc.local` |
+
+From the App Store: Blackmagic Disk Speed Test, Developer, Magnet, NetworkToolbox, Nitro, Photomator, WhatsApp, Xcode.
 
 ## Day to day
 

@@ -206,6 +206,10 @@ in
   # ---------- app configs living in this repo ----------
   xdg.configFile."nvim".source = link "config/nvim";
   xdg.configFile."ghostty/config".source = link "config/ghostty/config";
+  # Personal Mac only, so the work Mac's own Zed settings stay as they are.
+  xdg.configFile."zed/settings.json" = lib.mkIf (me.profile == "personal") {
+    source = link "config/zed/settings.json";
+  };
 
   programs.home-manager.enable = true;
 }
