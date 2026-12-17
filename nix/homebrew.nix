@@ -1,4 +1,4 @@
-# Apps and CLIs installed with Homebrew, declared here.
+# Apps and CLIs installed with Homebrew on every Mac. Machine-specific ones live in nix/profiles/.
 # Shell tools with home-manager modules (starship, fzf, direnv, mise, git) come from home.nix instead.
 { ... }:
 
@@ -38,9 +38,7 @@
       "wget"
       "glow" # render markdown in the terminal (PRDs, READMEs)
 
-      # Work stack: Python, AWS
       "uv" # Python packages/projects
-      "awscli"
 
       # Already on this Mac; kept so they stay managed
       "ffmpeg"
@@ -51,17 +49,13 @@
     casks = [
       # Dev
       "ghostty"
-      "orbstack" # Docker engine + docker-compose, lighter than Docker Desktop
       "claude" # was installed by hand: run `brew install --cask --adopt claude` once (see README)
       # Claude Code: not here. It's installed with its own installer (~/.local/bin/claude) and updates itself.
       # Herdr: installed by hand in ~/Applications and keeps its own CLIs (hc, herdr-*) in ~/.local/bin.
       "font-jetbrains-mono-nerd-font" # icons for starship / neovim
 
-      # Work
+      # Everyday apps
       "google-chrome"
-      "slack"
-      "notion"
-      "figma"
       "obsidian"
     ];
   };

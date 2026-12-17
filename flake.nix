@@ -17,29 +17,37 @@
 
   outputs = { self, nixpkgs, nix-darwin, home-manager, ... }:
     let
-      # Everything machine- or person-specific lives here.
-      me = {
-        username = "lucas";
-        hostname = "lucas-fly"; # rename if you like; `make switch` uses it
-        dotfiles = "/Users/lucas/dev/dotfiles"; # where this repo is cloned
-      };
+      # One call per machine. `profile` picks nix/profiles/<profile>.nix (work or personal).
+      mkHost = { hostname, username, profile }:
+        let
+          me = {
+            inherit hostname username profile;
+            dotfiles = "/Users/${username}/dev/dotfiles"; # where this repo is cloned
+          };
+        in
+        nix-darwin.lib.darwinSystem {
+          specialArgs = { inherit self me; };
+          modules = [
+            ./nix/darwin.nix
+            ./nix/homebrew.nix
+            ./nix/profiles/${profile}.nix
+            home-manager.darwinModules.home-manager
+            {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              # Existing files (e.g. ~/.zshrc) are renamed to *.backup instead of failing the switch.
+              home-manager.backupFileExtension = "backup";
+              home-manager.extraSpecialArgs = { inherit me; };
+              home-manager.users.${username} = import ./nix/home.nix;
+            }
+          ];
+        };
     in
     {
-      darwinConfigurations.${me.hostname} = nix-darwin.lib.darwinSystem {
-        specialArgs = { inherit self me; };
-        modules = [
-          ./nix/darwin.nix
-          ./nix/homebrew.nix
-          home-manager.darwinModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            # Existing files (e.g. ~/.zshrc) are renamed to *.backup instead of failing the switch.
-            home-manager.backupFileExtension = "backup";
-            home-manager.extraSpecialArgs = { inherit me; };
-            home-manager.users.${me.username} = import ./nix/home.nix;
-          }
-        ];
+      # Keys must match `scutil --get LocalHostName` (the Makefile uses it).
+      darwinConfigurations = {
+        lucas-fly = mkHost { hostname = "lucas-fly"; username = "lucas"; profile = "work"; };
+        manwe = mkHost { hostname = "manwe"; username = "lts"; profile = "personal"; };
       };
     };
 }
