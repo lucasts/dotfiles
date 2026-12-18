@@ -55,6 +55,7 @@
       "font-jetbrains-mono-nerd-font" # icons for starship / neovim
 
       # Everyday apps
+      "firefox"
       "google-chrome"
       "obsidian"
     ];

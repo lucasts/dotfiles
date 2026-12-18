@@ -42,7 +42,6 @@
     "appcleaner"
     "calibre"
     "cyberduck"
-    "firefox"
     "maccy"
     "openmtp" # Android file transfer
     "raycast"
