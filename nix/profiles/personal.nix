@@ -47,7 +47,6 @@
     "raycast"
     "spotify"
     "the-unarchiver"
-    "todoist-app"
     "vlc"
     # darktable: installed by hand. Its cask is disabled in Homebrew (fails the Gatekeeper check).
     # Tailscale and Synology Drive: installed by hand. Their casks are .pkg installers, so they

@@ -39,6 +39,7 @@
       "glow" # render markdown in the terminal (PRDs, READMEs)
 
       "uv" # Python packages/projects
+      "todoist-cli" # official Todoist CLI (`td`, npm @todoist/cli), used by the PM OS in ~/dev/fly/pm-os
 
       # Already on this Mac; kept so they stay managed
       "ffmpeg"
@@ -58,6 +59,7 @@
       "firefox"
       "google-chrome"
       "obsidian"
+      "todoist-app"
     ];
   };
 }
