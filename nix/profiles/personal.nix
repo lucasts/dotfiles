@@ -42,6 +42,7 @@
     "appcleaner"
     "calibre"
     "cyberduck"
+    "greycard" # raw photo library & developer
     "maccy"
     "openmtp" # Android file transfer
     "raycast"
